@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>₹999 Food Carnival · daily food fest</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: energetic & friendly -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #fef9f0;  /* warm carnival base */
+      color: #2e241f;
+      line-height: 1.5;
+    }
+
+    /* carnival colour palette */
+    :root {
+      --coral: #ff6f4a;
+      --gold: #f4b842;
+      --berry: #c04432;
+      --cream: #fff7e8;
+      --night: #1f2a2e;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+    h2:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 5px;
+      background: var(--gold);
+      margin-top: 0.3rem;
+      border-radius: 4px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-block;
+      background-color: var(--coral);
+      color: white;
+      font-weight: 700;
+      padding: 0.9rem 2.2rem;
+      border-radius: 60px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      box-shadow: 0 8px 14px rgba(192, 68, 50, 0.3);
+      transition: transform 0.2s, background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-gold {
+      background-color: var(--gold);
+      color: #2e241f;
+      box-shadow: 0 8px 14px rgba(244, 184, 66, 0.4);
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      background-color: #e05a3a;
+    }
+    .btn-gold:hover {
+      background-color: #e6a938;
+    }
+
+    /* header / nav */
+    .top-nav {
+      background-color: white;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.03);
+      padding: 0.8rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--berry);
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: var(--coral);
+      font-size: 1.2rem;
+      font-weight: 600;
+      background: #ffeee8;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      margin-left: 0.5rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--night);
+      font-size: 1.1rem;
+    }
+    .nav-links a:hover {
+      color: var(--coral);
+    }
+
+    /* welcome hero */
+    .hero {
+      background: linear-gradient(145deg, #ffe8d4, #fff3e0);
+      border-radius: 0 0 50px 50px;
+      padding: 2.5rem 2rem 4rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3.3rem;
+      line-height: 1.2;
+      color: var(--berry);
+    }
+    .hero .tagline {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--coral);
+      margin: 1rem 0 0.5rem;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 1rem auto 2.5rem;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* stations / food zones */
+    .stations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .station-card {
+      background: white;
+      border-radius: 36px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+    .station-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-6px);
+    }
+    .station-icon {
+      font-size: 3rem;
+      color: var(--coral);
+      margin-bottom: 1.2rem;
+    }
+    .station-card h3 {
+      font-size: 1.9rem;
+      margin-bottom: 0.5rem;
+    }
+    .station-card p {
+      color: #4a3f39;
+    }
+
+    /* live cooking highlight */
+    .live-cooking {
+      background-color: var(--night);
+      color: white;
+      border-radius: 60px;
+      padding: 3rem 2.5rem;
+      margin: 3rem 0;
+      background-image: radial-gradient(circle at 80% 30%, #c0443220, transparent 40%);
+    }
+    .live-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .live-flex > div {
+      flex: 1 1 280px;
+    }
+    .live-flex ul {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+    .live-flex li {
+      font-size: 1.2rem;
+      margin: 1rem 0;
+    }
+    .live-flex i {
+      color: var(--gold);
+      margin-right: 1rem;
+    }
+    .chef-img-placeholder {
+      background: #b1a089;
+      height: 240px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      background-image: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=400&h=260&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* value promise cards */
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .value-item {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem 1rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.3rem;
+      box-shadow: 0 8px 0 #ffe0c0;
+    }
+    .value-item i {
+      font-size: 2.8rem;
+      color: var(--berry);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    /* gallery grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .gallery-item {
+      height: 220px;
+      border-radius: 40px;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+      transition: 0.2s;
+    }
+    .gallery-item:hover {
+      transform: scale(1.02);
+    }
+
+    /* group & stories */
+    .group-icons {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 3rem 0;
+    }
+    .group-icon {
+      text-align: center;
+      font-size: 1.5rem;
+      background: white;
+      padding: 1.5rem 2rem;
+      border-radius: 60px;
+      box-shadow: 0 8px 0 #ffdec2;
+    }
+    .stories-flex {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+    .story-card {
+      background: white;
+      border-radius: 40px;
+      padding: 2rem;
+      flex: 1 1 250px;
+      border: 2px solid #ffe2cc;
+    }
+    .story-card i {
+      color: var(--gold);
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .story-card p {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    /* booking form */
+    .booking-card {
+      background: white;
+      border-radius: 50px;
+      padding: 2.5rem;
+      max-width: 700px;
+      margin: 2rem auto;
+      box-shadow: 0 20px 30px rgba(244,184,66,0.2);
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.2rem 0;
+    }
+    .form-row input, .form-row select {
+      flex: 1 1 200px;
+      padding: 1rem 1.2rem;
+      border: 2px solid #f0d5b0;
+      border-radius: 60px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fffbf5;
+    }
+    .form-row input:focus {
+      outline: none;
+      border-color: var(--coral);
+    }
+    .btn-block {
+      width: 100%;
+      font-size: 1.5rem;
+      padding: 1.2rem;
+    }
+
+    /* location & map placeholder */
+    .location-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: #ffefe3;
+      border-radius: 60px;
+      padding: 2.5rem;
+    }
+    .map-placeholder {
+      background: #b8a99a;
+      border-radius: 40px;
+      flex: 2;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.6rem;
+      background-image: url('https://images.unsplash.com/photo-1569336415962-a4bd9f69fcd1?w=500&h=220&fit=crop');
+      background-size: cover;
+    }
+    .address {
+      flex: 1;
+      font-size: 1.3rem;
+    }
+    .address i {
+      color: var(--coral);
+      margin-right: 1rem;
+    }
+
+    /* stay connected + footer */
+    .social-links {
+      display: flex;
+      gap: 2.5rem;
+      justify-content: center;
+      margin: 2rem 0 1rem;
+    }
+    .social-links a {
+      color: var(--night);
+      font-size: 2.2rem;
+      transition: color 0.2s;
+    }
+    .social-links a:hover {
+      color: var(--coral);
+    }
+    .footer {
+      background: #1f2a2e;
+      color: #ddd;
+      border-radius: 60px 60px 0 0;
+      padding: 2.5rem 2rem 1.5rem;
+      margin-top: 3rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      justify-content: center;
+    }
+    .footer-links a {
+      color: #f0c9a6;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 2.5rem;
+      color: #a89786;
+    }
+
+    /* responsive touches */
+    @media (max-width: 700px) {
+      h2 { font-size: 2rem; }
+      .hero h1 { font-size: 2.5rem; }
+      .top-nav { flex-direction: column; gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sticky navigation (simple) -->
+<div class="top-nav">
+  <div class="logo">999 Carnival <span>₹999 feast</span></div>
+  <div class="nav-links">
+    <a href="#welcome">Home</a>
+    <a href="#experience">Food zones</a>
+    <a href="#live">Live kitchen</a>
+    <a href="#booking">Reserve</a>
+    <a href="#location">Reach us</a>
+  </div>
+</div>
+
+<!-- WELCOME SCREEN (hero) -->
+<section id="welcome" class="hero container" style="padding-top: 2rem;">
+  <h1>🎪 Welcome to the ₹999 Food Carnival</h1>
+  <div class="tagline">Where every table becomes a celebration</div>
+  <p>Explore dozens of delicious dishes, live cooking, and a joyful dining experience for one simple price.</p>
+  <div class="hero-buttons">
+    <a href="#experience" class="btn">Start the Food Journey →</a>
+    <a href="#booking" class="btn btn-gold">Reserve Your Spot</a>
+  </div>
+  <!-- background energy: emoji / abstract (visuals mentioned in script) -->
+  <div style="margin-top: 2rem; font-size: 2.5rem; opacity:0.5;">🍕🍜🥩🍰🥘</div>
+</section>
+
+<!-- THE FOOD CARNIVAL EXPERIENCE (stations) -->
+<section id="experience" class="container">
+  <h2>🎡 The Food Carnival Experience</h2>
+  <div class="stations-grid">
+    <div class="station-card"><div class="station-icon"><i class="fas fa-drumstick-bite"></i></div><h3>Street Bites</h3><p>Quick bites & small plates – chaat, sliders, bao & more</p></div>
+    <div class="station-card"><div class="station-icon"><i class="fas fa-fire"></i></div><h3>Grill & Fire</h3><p>Live grilled meats, veggies & smoky flavours</p></div>
+    <div class="station-card"><div class="station-icon"><i class="fas fa-utensils"></i></div><h3>Main Feast</h3><p>Hearty curries, pastas, biryanis & global mains</p></div>
+    <div class="station-card"><div class="station-icon"><i class="fas fa-cake-candles"></i></div><h3>Sweet Paradise</h3><p>Desserts, jalebis, ice creams & sweet treats</p></div>
+  </div>
+</section>
+
+<!-- LIVE COOKING HIGHLIGHTS -->
+<section id="live" class="container live-cooking">
+  <div class="live-flex">
+    <div>
+      <h2 style="color: white;">👨‍🍳 Live Cooking Theatre</h2>
+      <p style="font-size: 1.3rem;">Watch chefs prepare your food in real time — interactive, fresh, and entertaining.</p>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Freshly prepared just for you</li>
+        <li><i class="fas fa-check-circle"></i> Customise your dish</li>
+        <li><i class="fas fa-check-circle"></i> Sizzling aromas & live action</li>
+      </ul>
+    </div>
+    <div class="chef-img-placeholder" title="Live grill station"></div>
+  </div>
+</section>
+
+<!-- ₹999 VALUE PROMISE -->
+<section class="container">
+  <h2>🎟️ The ₹999 Value Promise</h2>
+  <div class="value-grid">
+    <div class="value-item"><i class="fas fa-plate-wheat"></i> Endless variety</div>
+    <div class="value-item"><i class="fas fa-kitchen-set"></i> Live chefs</div>
+    <div class="value-item"><i class="fas fa-couch"></i> Comfy space</div>
+    <div class="value-item"><i class="fas fa-clock"></i> Unlimited joy</div>
+  </div>
+  <p style="font-size:1.3rem; text-align: center; background: #fff2db; border-radius: 60px; padding: 1.5rem;">Big variety, fresh preparation, skilled chefs — all included in <strong>₹999</strong>.</p>
+</section>
+
+<!-- FOOD DISCOVERY GALLERY (mouth-watering images) -->
+<section class="container">
+  <h2>📸 Food Discovery Gallery</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=240&fit=crop');" title="Signature burger"></div>
+    <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1555939598-7d7b8f1e1b3e?w=400&h=240&fit=crop');" title="Grilled steak"></div>
+    <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=240&fit=crop');" title="Hearty pasta"></div>
+    <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1551024506-6b9c5c8d9f0a?w=400&h=240&fit=crop');" title="Dessert creations"></div>
+    <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=240&fit=crop');" title="Feast table"></div>
+    <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=400&h=240&fit=crop');" title="Live cooking moment"></div>
+  </div>
+</section>
+
+<!-- PERFECT FOR GROUPS -->
+<section class="container">
+  <h2>👥 Perfect for Groups</h2>
+  <div class="group-icons">
+    <div class="group-icon"><i class="fas fa-user-friends"></i> Friends meetup</div>
+    <div class="group-icon"><i class="fas fa-birthday-cake"></i> Birthday</div>
+    <div class="group-icon"><i class="fas fa-briefcase"></i> Office outing</div>
+    <div class="group-icon"><i class="fas fa-heart"></i> Family celebration</div>
+  </div>
+  <p style="text-align:center; font-size:1.3rem;">One bill for the whole table – no splits, no stress. ₹999 each = pure fun.</p>
+</section>
+
+<!-- GUEST HAPPINESS STORIES -->
+<section class="container">
+  <h2>📣 Guest Happiness Stories</h2>
+  <div class="stories-flex">
+    <div class="story-card"><i class="fas fa-quote-left"></i><p>“Came for a friend’s birthday – we tried 15 dishes! The live grill was our favourite.”</p><strong>— Ankit & team</strong></div>
+    <div class="story-card"><i class="fas fa-quote-left"></i><p>“Weekend dinner with kids, they loved the sweet station. Endless desserts!”</p><strong>— Meera family</strong></div>
+    <div class="story-card"><i class="fas fa-quote-left"></i><p>“Date night turned into a food tour. So many things to taste together.”</p><strong>— Raj & Simran</strong></div>
+  </div>
+</section>
+
+<!-- INSTANT TABLE BOOKING -->
+<section id="booking" class="container">
+  <h2>✏️ Instant Table Booking</h2>
+  <div class="booking-card">
+    <form id="bookingForm">
+      <div class="form-row">
+        <input type="text" placeholder="Your name" required>
+        <input type="tel" placeholder="Phone number" required>
+      </div>
+      <div class="form-row">
+        <input type="number" placeholder="Number of people" min="1" max="20" required>
+        <input type="date" required>
+      </div>
+      <div class="form-row">
+        <input type="time" required>
+        <select>
+          <option>Any preference? (optional)</option>
+          <option>Indoor</option>
+          <option>Near live station</option>
+          <option>Quiet corner</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-gold btn-block">Reserve my spot</button>
+    </form>
+    <p style="margin-top:1rem; text-align:center; color: #5e5149;"><i class="fas fa-check-circle" style="color:green;"></i> We'll confirm your request quickly</p>
+  </div>
+</section>
+
+<!-- LOCATION & DIRECTIONS -->
+<section id="location" class="container">
+  <h2>📍 Find the Carnival</h2>
+  <div class="location-info">
+    <div class="map-placeholder"><i class="fas fa-map-pin"></i>  MG Road, Food District</div>
+    <div class="address">
+      <p><i class="fas fa-location-dot"></i> 42, Carnival Avenue,<br>Downtown, City – 400001</p>
+      <p><i class="fas fa-phone-alt"></i> +91 98765 43210</p>
+      <p><i class="fas fa-clock"></i> Open Daily: 12pm – 11pm</p>
+    </div>
+  </div>
+</section>
+
+<!-- STAY CONNECTED (SOCIAL) -->
+<section class="container" style="text-align: center;">
+  <h2>📱 Stay Connected</h2>
+  <div class="social-links">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-x-twitter"></i></a>
+    <a href="#"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <p style="font-size:1.2rem; margin:1rem 0;">New dishes · festival nights · guest celebrations</p>
+</section>
+
+<!-- FOOTER with nav, hours, social -->
+<footer class="footer">
+  <div class="footer-links">
+    <a href="#welcome">Home</a>
+    <a href="#experience">Food zones</a>
+    <a href="#live">Live kitchen</a>
+    <a href="#booking">Reserve</a>
+    <a href="#location">Contact</a>
+  </div>
+  <div style="text-align:center; margin:1.8rem 0 0.8rem;">
+    <i class="fas fa-clock" style="color: var(--gold);"></i> 12:00 – 23:00 every day
+  </div>
+  <div class="social-links" style="margin:0.5rem 0;">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-x-twitter"></i></a>
+  </div>
+  <div class="copyright">
+    © 2025 ₹999 Food Carnival – where every meal is a celebration
+  </div>
+</footer>
+
+<!-- simple booking alert -->
+<script>
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('🎉 Thank you! Your booking inquiry has been received. We’ll call or text you shortly to confirm.');
+    // optional: clear form? not needed, just demo
+  });
+</script>
+
+<!-- smooth scroll already via CSS, and reserve buttons work -->
+</body>
+</html>
